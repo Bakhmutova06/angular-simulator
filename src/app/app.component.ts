@@ -3,10 +3,14 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Color } from '../enums/color';
 import { Collection } from './Collection';
+import { MessageService } from './services/message.service';
+import { MessageType } from '../enums/message-type';
+import { NgTemplateOutlet } from '@angular/common';
+import { LocalStorageService } from './services/local-storage.service';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [FormsModule, NgTemplateOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -69,6 +73,14 @@ export class AppComponent implements OnInit, OnDestroy {
 
   public isLoading: boolean = true;
 
+  public showConsultation: boolean = false;
+
+  public isConsultationSubmitted: boolean = false;//отвечает за отображение сообщения об успешной отправке
+  public isConsultationLoading: boolean = false;//идёт процесс отправки
+
+  public MessageType = MessageType;
+
+
 
 
   // Приватные свойства
@@ -77,11 +89,14 @@ export class AppComponent implements OnInit, OnDestroy {
 
 
   // Конструктор
-  constructor() {
-    this.saveLastVisit();
-    this.saveVisitCount();
-    this.testReplace();
+  constructor(public messageService: MessageService,
+    private localStorageService: LocalStorageService
+  ) {//constructor — специальный метод создания экземпляра класса
+  this.saveLastVisit();//this — обращение к текущему экземпляру компонента
+  this.saveVisitCount();
+  this.testReplace();
   }
+
 
   // Методы жизненного цикла Angular
   public ngOnInit(): void {
@@ -109,6 +124,76 @@ export class AppComponent implements OnInit, OnDestroy {
       color === Color.Blue;
   }
 
+  //Дополнительное задание
+  public onConsultationClick(): void {
+  console.log('Кнопка Консультация нажата');
+  }
+  
+  public openConsultation(): void {
+    this.isConsultationSubmitted = false;
+    this.showConsultation = true;
+  }
+  
+  public closeConsultation(): void {
+    this.showConsultation = false;
+  }
+  
+  public onConsultationSubmit(event: SubmitEvent): void {
+  event.preventDefault();
+
+  const form = event.target as HTMLFormElement;
+  form.reset();
+
+  this.isConsultationSubmitted = true;
+
+   setTimeout(() => {
+    form.reset();
+    this.isConsultationLoading = false;
+    this.isConsultationSubmitted = true;
+    }, 2000);
+  }
+
+  //метод форматирования
+  public onPhoneInput(event: Event): void {
+  const input = event.target as HTMLInputElement;
+
+  let digits = input.value.replace(/\D/g, '');
+
+  if (digits.length > 11) {
+    digits = digits.slice(0, 11);
+  }
+
+  if (digits.startsWith('8')) {
+  digits = '7' + digits.slice(1);
+} else if (!digits.startsWith('7') && digits.length > 0) {
+  digits = '7' + digits;
+}
+
+  let formatted = '';
+
+  if (digits.length > 0) {
+    formatted = '+7';
+
+    if (digits.length > 1) {
+      formatted += ' (' + digits.slice(1, 4);
+    }
+
+    if (digits.length >= 4) {
+      formatted += ') ' + digits.slice(4, 7);
+    }
+
+    if (digits.length >= 8) {
+      formatted += '-' + digits.slice(7, 9);
+    }
+
+    if (digits.length >= 10) {
+      formatted += '-' + digits.slice(9, 11);
+    }
+  }
+
+  input.value = formatted;
+  }
+
   public increaseClickCount(): void {
   this.clickCount++;
   }
@@ -118,6 +203,11 @@ export class AppComponent implements OnInit, OnDestroy {
     this.clickCount--;
     }
   }
+
+  public showNotification(text: string, type: MessageType): void {
+  this.messageService.addMessage(text, type);
+  }
+
 
   // Приватные методы
   private getCurrentDate(): string {
@@ -133,12 +223,12 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private saveLastVisit(): void {
     const lastVisit = new Date().toLocaleString();
-    localStorage.setItem('lastVisit', lastVisit);
+    this.localStorageService.setItem('lastVisit', lastVisit);
   }
 
   private saveVisitCount(): void {
-    const visits = Number(localStorage.getItem('visitCount')) || 0;
-    localStorage.setItem('visitCount', String(visits + 1));
+    const visits = this.localStorageService.getItem<number>('visitCount') || 0;
+    this.localStorageService.setItem('visitCount', String(visits + 1));
   }
 
   private testReplace(): void {
