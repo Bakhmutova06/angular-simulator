@@ -14,7 +14,7 @@
 </div>
 }
 <header class="header">
-  <div class="header__container">
+  <div class="header__container container">
 
     <!-- Логотип -->
     <a href="#home" class="header__logo">
@@ -35,7 +35,7 @@
     <div class="header__actions">
 
       <!-- Кнопка консультации -->
-      <a href="#contacts" class="header__button">
+      <a href="#contacts" class="header__button" (click)="openConsultation()">
         Консультация
       </a>
 
@@ -141,7 +141,7 @@
   </div>
 </main>
 <section class="about">
-  <div class="about__container">
+  <div class="about__container container">
 
     <!-- Левый блок с изображением -->
     <div class="about__media">
@@ -174,16 +174,14 @@
         его поисками в классической латинской литературе.
       </p>
 
-      <a href="#program" class="about__button">
-        Программа тура
-      </a>
+      <a href="#program" class="about__button" (click)="showNotification('Программа тура', MessageType.Success)">Программа тура</a>
 
     </div>
 
   </div>
 </section>
 <section class="program">
-  <div class="program__container">
+  <div class="program__container container">
 
     <div class="program__left">
     
@@ -222,9 +220,7 @@
       </div>
       }
       <!-- Кнопка -->
-      <a href="#price" class="program__button">
-        Стоимость программы
-      </a>
+      <a href="#price" class="program__button" (click)="showNotification('Стоимость программы', MessageType.Info)">Стоимость программы</a>
     
     </div>
 
@@ -241,7 +237,7 @@
 
   </div>
 <section class="popular">
-  <div class="popular__container">
+  <div class="popular__container container">
 
     <div class="popular__heading">
       <p class="popular__label">по версии отдыхающих</p>
@@ -277,7 +273,7 @@
 
         <div class="popular__rating">
           <img src="/images/ic_round-star.png" alt="">
-          <span>4.9</span>
+          <span>4.5</span>
         </div>
 
         <div class="popular__overlay">
@@ -296,7 +292,7 @@
 
         <div class="popular__rating">
           <img src="/images/ic_round-star.png" alt="">
-          <span>4.9</span>
+          <span>5.0</span>
         </div>
 
         <div class="popular__overlay">
@@ -315,10 +311,10 @@
 <section class="blog">
 
   <div class="blog__button-container">
-    <a href="#popular" class="blog__button">Рейтинг направлений</a>
+    <a href="#popular" class="blog__button" (click)="showNotification('Рейтинг направлений', MessageType.Warn)">Рейтинг направлений</a>
   </div>
 
-  <div class="blog__container">
+  <div class="blog__container container">
 
     <div class="blog__heading">
       <p class="blog__label">делимся впечатлениями</p>
@@ -331,7 +327,7 @@
       <article class="blog__card">
         <img src="/images/Rectangle_15.png" alt="" class="blog__image">
 
-        <div class="blog__content">
+        <div class="blog__content blog__content--top">
           <h3 class="blog__card-title">
             Красивая Италия, какая она в реальности?
           </h3>
@@ -352,7 +348,7 @@
       <article class="blog__card">
         <img src="/images/Rectangle_16.png" alt="" class="blog__image">
       
-        <div class="blog__content">
+        <div class="blog__content blog__content--top">
           <h3 class="blog__card-title">
             Долой сомнения! Весь мир открыт для вас!
           </h3>
@@ -373,9 +369,9 @@
       <article class="blog__card">
         <img src="/images/Rectangle_17.png" alt="" class="blog__image">
 
-        <div class="blog__content">
-          <h3 class="blog__card-title">Заголовок третьей статьи</h3>
-          <p class="blog__description">Описание третьей статьи.</p>
+        <div class="blog__content blog__content--bottom-left">
+          <h3 class="blog__card-title">Как подготовиться к путешествию в одиночку?</h3>
+          <p class="blog__description">Для современного мира базовый вектор развития предполагает.</p>
 
           <div class="blog__footer">
             <span class="blog__date">01/04/2023</span>
@@ -388,9 +384,9 @@
       <article class="blog__card">
         <img src="/images/Rectangle_18.png" alt="" class="blog__image">
 
-        <div class="blog__content">
-          <h3 class="blog__card-title">Заголовок четвёртой статьи</h3>
-          <p class="blog__description">Описание четвёртой статьи.</p>
+        <div class="blog__content blog__content--bottom-right">
+          <h3 class="blog__card-title">Индия ... летим?</h3>
+          <p class="blog__description">Для современного мира базовый.</p>
 
           <div class="blog__footer">
             <span class="blog__date">01/04/2023</span>
@@ -398,7 +394,262 @@
           </div>
         </div>
       </article>
-
     </div>
   </div>
 </section>
+<!-- Фото-отчёт -->
+<section class="photo-report">
+
+  <!-- Кнопка Другие материалы -->
+  <div class="photo-report__button-container">
+    <a href="#" class="photo-report__button" (click)="$event.preventDefault(); showNotification('Другие материалы', MessageType.Error)">
+      Другие материалы
+    </a>
+  </div>
+
+  <!-- Заголовок -->
+  <div class="photo-report__heading">
+
+    <div class="photo-report__label-container">
+      <p class="photo-report__label">фото-отчет</p>
+    </div>
+
+    <h2 class="photo-report__title">
+      Делимся впечатлениями
+    </h2>
+  </div>
+
+  <!-- Фотографии -->
+  <div class="photo-report__gallery container">
+
+    <img src="/images/Rectangle_19.png" alt="" class="photo-report__image photo-report__image--1">
+
+    <img src="/images/Rectangle_20.png" alt="" class="photo-report__image photo-report__image--2">
+
+    <img src="/images/Rectangle_21.png" alt="" class="photo-report__image photo-report__image--3">
+
+    <img src="/images/Rectangle_22.png" alt="" class="photo-report__image photo-report__image--4">
+
+    <img src="/images/Rectangle_23.png" alt="" class="photo-report__image photo-report__image--5">
+
+    <img src="/images/Rectangle_24.png" alt="" class="photo-report__image photo-report__image--6">
+  </div>
+
+  <!-- Кнопка Pinterest -->
+  <div class="photo-report__pinterest-container">
+    <a href="#" class="photo-report__pinterest" (click)="$event.preventDefault(); showNotification('Наш Pinterest', MessageType.Success)">
+      Наш pinterest
+    </a>
+  </div>
+</section>
+
+<!-- Подвал -->
+<footer class="footer">
+
+  <!-- Верхний контейнер: подписка -->
+  <div class="footer__container">
+
+    <!-- Первый блок: информация о рассылке -->
+    <div class="footer__info">
+
+      <p class="footer__label">актуально</p>
+
+      <p class="footer__info-title">
+        Получайте полезные рассылки о путешествиях
+      </p>
+    </div>
+    <!-- Второй блок: форма подписки -->
+    <div class="footer__subscription">
+
+      <div class="footer__email">
+
+        <label for="footer-email" class="footer__email-label">
+          Введите e-mail адрес
+        </label>
+
+        <input type="email" id="footer-email" class="footer__email-input" placeholder="Введите ваш e-mail">
+      </div>
+
+      <button type="button" class="footer__subscribe-button">
+        Подписаться на новости
+      </button>
+    </div>
+    <!-- Третий блок: условия подписки -->
+    <p class="footer__terms">
+      подписываясь на новости, вы автоматически соглашаетесь с условиями
+      обработки персональных данных и правилами рекламных рассылок
+    </p>
+  </div>
+  <!-- Нижняя часть подвала -->
+  <div class="footer__bottom container">
+  
+    <!-- Первый контейнер: информация о компании -->
+    <div class="footer__company">
+  
+      <h3 class="footer__company-title">
+        Компания «РумТибет»
+      </h3>
+  
+      <p class="footer__company-description">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э.,
+        то есть более двух тысячелетий назад. Ричард МакКлинток,
+        профессор латыни из колледжа Hampden-Sydney.</p>
+      <!-- Контактная информация -->
+      <div class="footer__contacts">
+  
+        <a href="mailto:info@domain.com" class="footer__contact">
+          info@domain.com
+        </a>
+  
+        <a href="tel:+71234567890" class="footer__contact">
+          +7 (123) 456-78-90
+        </a>
+      </div>
+      <!-- Социальные сети -->
+      <div class="footer__socials">
+  
+        <a href="#" class="footer__social-link">
+          <img src="/images/Vector_1.png" alt="Telegram">
+        </a>
+  
+        <a href="#" class="footer__social-link">
+          <img src="/images/Vector_2.png" alt="VK">
+        </a>
+  
+        <a href="#" class="footer__social-link">
+          <img src="/images/Vector_3.png" alt="Pinterest">
+        </a>
+  
+        <a href="#" class="footer__social-link">
+          <img src="/images/Vector_4.png" alt="Skype">
+        </a>
+      </div>
+    </div>
+  
+    <!-- Второй контейнер: наши услуги -->
+    <div class="footer__services">
+  
+      <h3 class="footer__services-title">Наши услуги</h3>
+  
+      <div class="footer__services-list">
+  
+        <p>&gt; Прогулки в горы летом</p>
+        <p>&gt; Зимние походы в горы</p>
+        <p>&gt; Посещение храмов в горах</p>
+        <p>&gt; Экстремальные виды туризма</p>
+        <p>&gt; Походы в джунглях Амазонии</p>
+        <p>&gt; Поездка в Африку</p>
+      </div>
+    </div>
+    <!-- Третий контейнер: важно для путешествий -->
+    <div class="footer__travel-info">
+  
+      <h3 class="footer__travel-info-title">Важно для путешествий</h3>
+  
+      <div class="footer__travel-info-list">
+  
+        <p>&gt; Как собраться в долгий поход?</p>
+  
+        <p>&gt; Жизненно важные предметы для похода</p>
+  
+        <p>&gt; Медицинская страховка, гарантии безопасности</p>
+  
+        <p>&gt; Если вы врач - загляните сюда</p>
+  
+      </div>
+    </div>
+  </div>
+  <!-- Нижняя полоска подвала -->
+  <div class="footer__copyright">
+    <p class="footer__copyright-text">
+      ИП Константинопольский К.К., 2023
+    </p>
+    <a href="#" class="footer__privacy">
+      Политика обработки персональных данных
+    </a>
+  </div>
+</footer>
+<!-- Модальное окно консультации -->
+@if (showConsultation) {
+<div class="consultation-modal" (click)="$event.target === $event.currentTarget ? closeConsultation() : null">
+  <div class="consultation-modal__content">
+  
+    <!-- Кнопка закрытия -->
+    <button type="button" class="consultation-modal__close" (click)="closeConsultation()" aria-label="Закрыть окно">
+      &times;
+    </button>
+  
+    <!-- Заголовок -->
+    <h2>Получить консультацию</h2>
+    
+    @if (isConsultationSubmitted) {
+    <p class="consultation-modal__success">
+      Спасибо! Ваша заявка отправлена.
+    </p>
+    } @else {
+      <!-- Форма -->
+      <form class="consultation-modal__form" ngNativeValidate (submit)="onConsultationSubmit($event)">
+        <label class="consultation-modal__label">Ваше имя</label>
+        <input type="text" placeholder="Введите ваше имя" required>
+        <label class="consultation-modal__label">Ваш телефон</label>
+        
+        <input type="tel" placeholder="+7 (___) ___-__-__" maxlength="18" autocomplete="tel"
+        pattern="\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}" title="Введите полный номер телефона из 11 цифр" required (input)="onPhoneInput($event)">
+        
+        <label class="consultation-modal__label">Ваш e-mail</label>
+        <input type="email" placeholder="Введите ваш e-mail">
+        <label class="consultation-modal__label">Ваш комментарий</label>
+        <textarea placeholder="Введите ваш комментарий"></textarea>
+        <label class="consultation-modal__checkbox">
+          <input type="checkbox" required>
+          Я согласен(на) на обработку персональных данных
+        </label>
+        <button type="submit">Отправить заявку</button>
+      </form>
+    }
+
+  </div>
+</div>
+}
+<!-- Шаблон уведомления -->
+<ng-template #messageTemplate let-message>
+  <div class="notification">
+
+    <!-- Основная иконка -->
+    <img src="/images/icons.png" alt="" class="notification__icon">
+
+    <!-- Текстовая часть -->
+    <div class="notification__content">
+
+      <div class="notification__title">
+        @switch (message.type) {
+        @case ('success') { Success }
+        @case ('info') { Info }
+        @case ('warn') { Warn }
+        @case ('error') { Error }
+        }
+      </div>
+
+      <div class="notification__text">
+        {{ message.text }}
+      </div>
+
+    </div>
+
+    <!-- Кнопка закрытия -->
+    <button type="button" class="notification__close" (click)="messageService.closeMessage(message.id)"
+      aria-label="Закрыть уведомление">
+
+      <img src="/images/icons1.png" alt="">
+
+    </button>
+
+  </div>
+</ng-template>
+<!-- Контейнер уведомлений -->
+<div class="notifications">
+  @for (message of messageService.messages; track message.id) {
+  <ng-container [ngTemplateOutlet]="messageTemplate" [ngTemplateOutletContext]="{ $implicit: message }">
+  </ng-container>
+  }
+</div>
