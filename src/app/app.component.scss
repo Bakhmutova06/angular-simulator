@@ -1,33 +1,7 @@
-// Цветовая палитра проекта
-
-$color-primary: rgba(26, 62, 62, 1);
-$color-accent: rgba(242, 190, 34, 1);
-$color-dark: rgba(24, 18, 30, 1);
-$color-light-bg: rgba(243, 245, 244, 1);
-$color-white: rgba(255, 255, 255, 1);
-$color-light: rgba(253, 253, 253, 1);
-
-// Прозрачные цвета
-
-$color-dark-transparent: rgba(24, 18, 30, 0.5);
-$color-black-transparent-10: rgba(0, 0, 0, 0.1);
-$color-black-transparent-18: rgba(0, 0, 0, 0.18);
-
-// Скругления
-$radius-small: 4px;
-
-// Размеры шрифтов
-$font-size-1: 12px;
-$font-size-2: 14px;
-$font-size-3: 16px;
-$font-size-4: 18px;
-$font-size-5: 20px;
-$font-size-6: 24px;
-$font-size-7: 28px;
-$font-size-8: 32px;
-
-
 /* Общий контейнер */
+
+@use '../_variables' as *;
+
 .container {
   width: 1180px;
 }
@@ -733,7 +707,7 @@ $font-size-8: 32px;
 }
 
 .blog__container {
-   margin: 0 auto;
+  margin: 0 auto;
 }
 
 .blog__heading {
@@ -1152,7 +1126,6 @@ $font-size-8: 32px;
   color: $color-light;
   text-decoration: none;
 }
-
 /* Подвал */
 
 .footer {
@@ -1655,89 +1628,4 @@ $font-size-8: 32px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-/* Карточка уведомления */
-.notification {
-  position: relative;
-  width: 350px;
-  height: 70px;
-  box-sizing: border-box;
-  background-image: url('/images/Rectangle_25.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  border: 1px solid rgba(255, 255, 255, 1);
-  border-radius: 10px;
-}
-
-/* Основная иконка */
-.notification__icon {
-  position: absolute;
-  left: 15px;
-  top: 14px;
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-}
-
-/* Контейнер текста */
-.notification__content {
-  position: absolute;
-  left: 70px;
-  top: 13px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-/* Заголовок типа */
-.notification__title {
-  width: 65px;
-  height: 20px;
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: 16px;
-  font-weight: 716;
-  font-style: bold;
-  line-height: 20px;
-  letter-spacing: 0;
-  color: rgba(232, 233, 235, 1);
-  font-variation-settings: 'YTLC' 500, 'wdth' 100;
-}
-
-/* Текст сообщения */
-.notification__text {
-  width: 253px;
-  height: 20px;
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  font-style: normal;
-  line-height: 20px;
-  letter-spacing: 0;
-  color: rgba(232, 233, 235, 1);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Кнопка закрытия */
-.notification__close {
-  position: absolute;
-  left: 322px;
-  top: 6px;
-  width: 20px;
-  height: 20px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.notification__close img {
-  display: block;
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
 }

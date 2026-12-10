@@ -1,0 +1,146 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 120px;
+  background-color: rgba(24, 18, 30, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header__container {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 130px;
+}
+
+.header__logo {
+  width: 143px;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.header__logo-icon {
+  width: 138px;
+  height: 28px;
+}
+
+.header__logo-text {
+  width: 132px;
+  height: 22px;
+  font-family: 'Nunito Sans';
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0.4em;
+  color: #fff;
+}
+
+.header__nav {
+  width: 625px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+.header__link {
+  display: block;
+  flex-shrink: 0;
+  height: 25px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 25px;
+  color: #fdfdfd;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header__link--active {
+  color: #f2be22;
+}
+
+.header__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.header__button {
+  width: 152px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(26, 62, 62, 1);
+  border-radius: 4px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header__timer {
+  color: #fdfdfd;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.header__counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.header__counter-button {
+  border: none;
+  background: transparent;
+  color: #fdfdfd;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.header__counter-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.header__counter-value {
+  color: #fdfdfd;
+  min-width: 12px;
+  text-align: center;
+}
+
+.header__control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header__show-button {
+  border: none;
+  background: transparent;
+  color: #fdfdfd;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
