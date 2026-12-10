@@ -7,13 +7,13 @@ export class LocalStorageService {
   public setItem<T>(key: string, value: T): void {
   localStorage.setItem(key, JSON.stringify(value));
   }
-  //public	Метод доступен извне
-  //setItem	Название метода — установить значение
-  //<T>	Универсальный тип
+  //public Метод доступен извне
+  //setItem Название метода — установить значение
+  //<T> Универсальный тип
   //key: string	Ключ хранилища
-  //value: T	Значение любого типа
-  //void	Метод ничего не возвращает
-  //JSON.stringify()	Преобразует данные в строку JSON
+  //value: T Значение любого типа
+  //void Метод ничего не возвращает
+  //JSON.stringify() Преобразует данные в строку JSON
 
 
   /*Получаем значение из LocalStorage*/
