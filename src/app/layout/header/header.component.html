@@ -1,0 +1,78 @@
+<header class="header">
+  <div class="header__container container">
+
+    <!-- Логотип -->
+    <a routerLink="/" class="header__logo">
+      <img src="/images/Vector.png" alt="" class="header__logo-icon">
+      <span class="header__logo-text">{{ companyName }}</span>
+    </a>
+
+    <!-- Навигация -->
+    <nav class="header__nav">
+      @for (item of menuItems; track item.title) {
+      <a 
+      [routerLink]="item.link" 
+      [fragment]="item.fragment"
+      [routerLinkActive]="item.fragment ? '' : 'header__link--active'" 
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="header__link">
+        {{ item.title }}
+      </a>
+      }
+    </nav>
+
+    <!-- Действия в шапке -->
+    <div class="header__actions">
+
+      <!-- Кнопка консультации -->
+      <a href="#contacts" class="header__button" (click)="onConsultationClick()">
+        Консультация
+      </a>
+
+      <!-- Дата и кнопка -->
+      <div class="header__control">
+
+        @if (showDate) {
+        <div class="header__timer">
+          {{ currentDate }}
+        </div>
+        }
+
+        <button type="button" class="header__show-button" (click)="showDate = !showDate">
+          {{ showDate ? 'Скрыть дату' : 'Показать дату' }}
+        </button>
+
+      </div>
+
+      <!-- Счётчик и кнопка -->
+      <div class="header__control">
+
+        @if (showClicker) {
+        <div class="header__counter">
+
+          <button type="button" class="header__counter-button" (click)="decreaseClickCount()"
+            [disabled]="clickCount === 0">
+            −
+          </button>
+
+          <span class="header__counter-value">
+            {{ clickCount }}
+          </span>
+
+          <button type="button" class="header__counter-button" (click)="increaseClickCount()">
+            +
+          </button>
+
+        </div>
+        }
+
+        <button type="button" class="header__show-button" (click)="showClicker = !showClicker">
+          {{ showClicker ? 'Скрыть счётчик' : 'Показать счётчик' }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</header>

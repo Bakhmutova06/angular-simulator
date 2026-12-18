@@ -1,0 +1,366 @@
+/* Подвал */
+@use '../../../_variables' as *;
+
+.footer {
+  width: 1920px;
+  height: 587px;
+  position: relative;
+  background-color: $color-primary;
+}
+
+/* Общий контейнер подвала */
+
+.footer__container {
+  width: 1180px;
+  height: 196px;
+  box-sizing: border-box;
+  position: absolute;
+  top: -98px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: $color-light;
+  box-shadow: 0 0 15px $color-black-transparent-10;
+  z-index: 2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer__container:hover {
+  transform: translateX(-50%) translateY(-5px);
+  box-shadow: 0 8px 24px $color-black-transparent-18;
+}
+
+/* Первый блок: информация о рассылке */
+
+.footer__info {
+  width: 380px;
+  height: 90px;
+  position: absolute;
+  top: 40px;
+  left: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__label {
+  width: 87px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-4;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: $color-accent;
+}
+
+.footer__info-title {
+  width: 380px;
+  height: 62px;
+  margin: 0;
+  flex-shrink: 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 120%;
+  letter-spacing: 0;
+  color: $color-dark;
+}
+
+/* Второй блок: форма подписки */
+
+.footer__subscription {
+  width: 536px;
+  height: 72px;
+  position: absolute;
+  top: 28px;
+  left: 544px;
+  display: flex;
+  gap: 16px;
+}
+
+.footer__email {
+  width: 280px;
+  height: 72px;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer__email-label {
+  width: 164px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  color: $color-dark;
+}
+
+.footer__email-input {
+  width: 280px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 0 12px;
+  border: none;
+  border-radius: $radius-small;
+  background-color: $color-light-bg;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-2;
+  color: $color-dark;
+  outline: none;
+}
+
+.footer__subscribe-button {
+  width: 240px;
+  height: 44px;
+  box-sizing: border-box;
+  margin-top: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-primary;
+  border: none;
+  border-radius: $radius-small;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-3;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.192px;
+  color: $color-light;
+  cursor: pointer;
+}
+
+/* Третий блок: условия подписки */
+
+.footer__terms {
+  width: 536px;
+  height: 36px;
+  position: absolute;
+  top: 120px;
+  left: 544px;
+  margin: 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-2;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: $color-dark;
+}
+
+/* Нижняя часть подвала */
+
+.footer__bottom {
+  height: 263px;
+  position: absolute;
+  top: 178px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+/* Первый контейнер: информация о компании */
+
+.footer__company {
+  width: 480px;
+  height: 263px;
+  flex-shrink: 0;
+}
+
+/* Название компании */
+
+.footer__company-title {
+  width: 480px;
+  height: 24px;
+  margin: 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-5;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: $color-light-bg;
+}
+
+/* Описание компании */
+
+.footer__company-description {
+  width: 480px;
+  height: 60px;
+  margin: 17px 0 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-2;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: $color-white;
+}
+
+/* Контактная информация */
+
+.footer__contacts {
+  width: 480px;
+  height: 18px;
+  margin-top: 80px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer__contact {
+  height: 18px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-2;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: $color-white;
+  text-decoration: none;
+}
+
+.footer__contact:first-child {
+  width: 115px;
+}
+
+.footer__contact:last-child {
+  width: 130px;
+}
+
+/* Социальные сети */
+
+.footer__socials {
+  width: 176px;
+  height: 32px;
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Нижняя полоска подвала */
+
+.footer__copyright {
+  width: 1920px;
+  height: 66px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 370px;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: $color-dark;
+}
+
+.footer__copyright-text,
+.footer__privacy {
+  height: 18px;
+  margin: 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-2;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: $color-white;
+  white-space: nowrap;
+}
+
+.footer__copyright-text {
+  width: 243px;
+}
+
+.footer__privacy {
+  width: 296px;
+  text-decoration: none;
+}
+
+/* Наши услуги */
+
+.footer__services {
+  width: 280px;
+  height: 232px;
+  margin-left: 20px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.footer__services-title {
+  width: 205.12px;
+  height: 24px;
+  margin: 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-5;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: $color-light-bg;
+}
+
+.footer__services-list {
+  width: 280px;
+  height: 188px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer__services-list p {
+  width: 280px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-2;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: $color-light;
+}
+
+/* Важно для путешествий */
+
+.footer__travel-info {
+  width: 280px;
+  height: 200px;
+  margin-left: 120px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.footer__travel-info-title {
+  width: 280px;
+  height: 24px;
+  margin: 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-5;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: $color-light-bg;
+}
+
+.footer__travel-info-list {
+  width: 280px;
+  height: 156px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer__travel-info-list p {
+  width: 280px;
+  min-height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: $font-size-2;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: $color-light;
+}

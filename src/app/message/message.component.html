@@ -1,0 +1,19 @@
+<div class="notification" [class]="'notification notification--' + message.type">
+  <img src="/images/icons.png" alt="" class="notification__icon">
+
+  <div class="notification__content">
+    <div class="notification__title">
+      @switch (message.type) {
+      @case ('success') { Success }
+      @case ('info') { Info }
+      @case ('warn') { Warn }
+      @case ('error') { Error }
+      }
+    </div>
+    <p class="notification__text">{{ message.text }}</p>
+  </div>
+
+  <button type="button" class="notification__close" aria-label="Закрыть уведомление" (click)="closeMessage()">
+    <img src="/images/icons1.png" alt="">
+  </button>
+</div>

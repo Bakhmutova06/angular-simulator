@@ -1,0 +1,22 @@
+<main class="users-page">
+  <div class="container">
+    <h1 class="users-page__title">Пользователи</h1>
+    <button type="button" (click)="messageService.showSuccess('Уведомление со страницы пользователей')">
+      Проверить уведомление</button>
+    <button type="button" (click)="messageService.showWarn('Предупреждение')">
+      Warn
+    </button>
+    
+    <button type="button" (click)="messageService.showError('Произошла ошибка')">
+      Error
+    </button>
+    
+    <button type="button" (click)="messageService.showSuccess('Операция выполнена успешно')">
+      Success
+    </button>
+    
+    <button type="button" (click)="messageService.showInfo('Информационное сообщение')">
+      Info
+    </button>
+  </div>
+</main>

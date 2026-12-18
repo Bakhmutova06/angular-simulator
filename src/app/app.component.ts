@@ -1,16 +1,17 @@
-
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Color } from '../enums/color';
 import { Collection } from './Collection';
 import { MessageService } from './services/message.service';
-import { MessageType } from '../enums/message-type';
-import { NgTemplateOutlet } from '@angular/common';
 import { LocalStorageService } from './services/local-storage.service';
+import { HeaderComponent } from './layout/header/header.component';
+import { FooterComponent } from './layout/footer/footer.component';
+import { RouterOutlet } from '@angular/router';
+import { MessageComponent } from './message/message.component';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, NgTemplateOutlet],
+  imports: [FormsModule, HeaderComponent, FooterComponent, RouterOutlet, MessageComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -78,20 +79,13 @@ export class AppComponent implements OnInit, OnDestroy {
   public isConsultationSubmitted: boolean = false;//отвечает за отображение сообщения об успешной отправке
   public isConsultationLoading: boolean = false;//идёт процесс отправки
 
-  public MessageType = MessageType;
-
-
-
-
   // Приватные свойства
   private timerId: ReturnType<typeof setInterval> | undefined;
   private loadingTimerId: ReturnType<typeof setTimeout> | undefined;
 
-
   // Конструктор
   constructor(public messageService: MessageService,
-    private localStorageService: LocalStorageService
-  ) {//constructor — специальный метод создания экземпляра класса
+    private localStorageService: LocalStorageService) {//constructor — специальный метод создания экземпляра класса
   this.saveLastVisit();//this — обращение к текущему экземпляру компонента
   this.saveVisitCount();
   this.testReplace();
@@ -125,10 +119,6 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   //Дополнительное задание
-  public onConsultationClick(): void {
-  console.log('Кнопка Консультация нажата');
-  }
-  
   public openConsultation(): void {
     this.isConsultationSubmitted = false;
     this.showConsultation = true;
@@ -204,10 +194,6 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
-  public showNotification(text: string, type: MessageType): void {
-  this.messageService.addMessage(text, type);
-  }
-
 
   // Приватные методы
   private getCurrentDate(): string {
@@ -241,13 +227,9 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 }
 
-
 /*| getItem('visitCount') | Получает сохранённое число посещений |
 | Number(...) | Преобразует строку в число |
 | || 0 | Если значения нет, начинает с нуля |
 | visits + 1 | Увеличивает количество на единицу |
 | setItem(...) | Сохраняет новое число |
 | String(...) | Преобразует число в строку для хранения | */
-
-
-
